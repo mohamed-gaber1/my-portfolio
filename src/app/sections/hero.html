@@ -3,7 +3,12 @@
 
   <div class="wrap layout">
     <div class="intro">
-      <p class="identity"><strong>{{ p.role }}</strong> specializing in {{ p.stack }}</p>
+      <div class="who">
+        @if (p.photo) {
+          <img class="portrait" [src]="p.photo" [alt]="'Portrait of ' + p.name" width="88" height="88" />
+        }
+        <p class="identity"><strong>{{ p.role }}</strong> specializing in {{ p.stack }}</p>
+      </div>
       <h1 id="hero-title">Building Powerful Backend Systems &amp; Scalable Web Applications.</h1>
       <p class="lead">I'm {{ p.name }}, a Backend Developer specializing in Node.js, passionate about building efficient APIs, scalable architectures, and reliable web applications.</p>
 
@@ -12,8 +17,6 @@
         <a class="btn btn-ghost" href="#contact">Contact Me</a>
         @if (p.cvUrl) {
           <a class="btn btn-text" [href]="p.cvUrl" download><app-icon name="download" /> Download CV</a>
-        } @else {
-          <app-link label="Download CV" icon="download" look="btn btn-text" />
         }
       </div>
 
@@ -28,4 +31,4 @@
 
     <app-request-flow />
   </div>
-</section>
+    </section>
