@@ -1,0 +1,11 @@
+figure { margin: 0 auto; max-width: 420px; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+.wire { fill: none; stroke: #3a4260; stroke-width: 1.5; }
+.back { stroke-dasharray: 4 6; }
+.node { fill: rgb(20 24 34 / .92); stroke: var(--line); }
+.end { stroke: url(#g); }
+text { fill: var(--text); font-family: var(--body); }
+.title { font-size: 16px; font-weight: 600; }
+.hint { font-size: 12.5px; fill: var(--muted); }
+.mid { text-anchor: middle; }
+@media (prefers-reduced-motion: reduce) { .packet { display: none; } }

@@ -1,0 +1,39 @@
+<figure aria-label="Diagram: a request passes from the client through route, middleware, controller and model to MongoDB, and a response returns.">
+  <svg viewBox="0 0 420 520" aria-hidden="true">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#5b8cff" /><stop offset="1" stop-color="#9b7bff" />
+      </linearGradient>
+    </defs>
+
+    <path class="wire" d="M150 58V436" />
+    <path class="wire back" d="M290 460H376V36H290" />
+
+    <rect class="node end" x="70" y="14" width="220" height="44" rx="22" />
+    <text class="title mid" x="180" y="41">Client</text>
+
+    @for (layer of layers; track layer.title) {
+      <g>
+        <rect class="node" x="40" [attr.y]="layer.y" width="280" height="56" rx="12" />
+        <rect x="40" [attr.y]="layer.y + 14" width="3" height="28" fill="url(#g)" />
+        <text class="title" x="62" [attr.y]="layer.y + 25">{{ layer.title }}</text>
+        <text class="hint" x="62" [attr.y]="layer.y + 43">{{ layer.hint }}</text>
+      </g>
+    }
+
+    <rect class="node end" x="70" y="436" width="220" height="50" rx="12" />
+    <text class="title mid" x="180" y="467">MongoDB</text>
+    <text class="hint mid" x="376" y="507">response</text>
+
+    <g class="packet">
+      <circle r="5" fill="#cfdcff">
+        <animateMotion dur="5s" repeatCount="indefinite" path="M150 58V436" keyPoints="0;1;1" keyTimes="0;.5;1" calcMode="linear" />
+        <animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;.5;.51;1" />
+      </circle>
+      <circle r="5" fill="#b9a4ff" opacity="0">
+        <animateMotion dur="5s" repeatCount="indefinite" path="M290 460H376V36H290" keyPoints="0;0;1" keyTimes="0;.52;1" calcMode="linear" />
+        <animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;.52;.53;1" />
+      </circle>
+    </g>
+  </svg>
+</figure>

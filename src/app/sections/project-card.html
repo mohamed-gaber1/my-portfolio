@@ -1,0 +1,23 @@
+<article class="card">
+  <div class="sketch" role="img" [attr.aria-label]="'Architecture: ' + project().flow.join(' to ')">
+    @for (node of project().flow; track node; let last = $last) {
+      <span class="node">{{ node }}</span>
+      @if (!last) { <span class="wire"></span> }
+    }
+  </div>
+
+  <div class="body">
+    <h3>{{ project().title }}</h3>
+    <p>{{ project().summary }}</p>
+    <ul class="features">
+      @for (f of project().features; track f) { <li>{{ f }}</li> }
+    </ul>
+    <ul class="tags" aria-label="Technologies">
+      @for (tag of project().tags; track tag) { <li>{{ tag }}</li> }
+    </ul>
+    <div class="links">
+      <app-link [url]="project().github" label="GitHub" icon="github" look="btn btn-ghost btn-sm" />
+      <app-link [url]="project().demo" label="Live demo" icon="external" look="btn btn-ghost btn-sm" />
+    </div>
+  </div>
+</article>

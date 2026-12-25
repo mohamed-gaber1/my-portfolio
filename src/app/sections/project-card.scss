@@ -1,0 +1,29 @@
+:host { display: block; container-type: inline-size; }
+article { height: 100%; display: flex; flex-direction: column; overflow: hidden; transition: transform .25s, border-color .25s, box-shadow .25s; }
+article:hover, article:focus-within { transform: translateY(-4px); border-color: #4a5580; box-shadow: 0 24px 48px -24px rgb(91 140 255 / .35); }
+.sketch {
+  display: flex; align-items: center; justify-content: center; min-height: 170px; padding: 1.5rem 1rem;
+  background: radial-gradient(circle at 25% 0, rgb(91 140 255 / .2), transparent 60%), radial-gradient(circle at 85% 100%, rgb(155 123 255 / .18), transparent 60%), #0e1119;
+  border-bottom: 1px solid var(--line);
+}
+.node { padding: .55rem .75rem; border: 1px solid #39425f; border-radius: 9px; background: var(--surface); font-size: .85rem; font-weight: 600; white-space: nowrap; }
+.wire { flex: 0 1 48px; min-width: 10px; height: 1px; background: var(--grad); transition: flex-basis .3s; }
+article:hover .wire { flex-basis: 64px; }
+.body { flex: 1; display: flex; flex-direction: column; padding: 1.5rem; }
+h3 { margin: 0 0 .6rem; font-size: 1.35rem; line-height: 1.25; }
+p { margin: 0 0 1rem; color: var(--muted); }
+ul { list-style: none; margin: 0; padding: 0; }
+.features { display: grid; gap: .35rem; font-size: .95rem; margin-bottom: 1.25rem; }
+.features li { position: relative; padding-left: 1.1rem; }
+.features li::before { content: ''; position: absolute; left: 0; top: .72em; width: 6px; height: 1px; background: var(--blue); }
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: auto 0 1.25rem; }
+.tags li { font-size: .8rem; padding: .2rem .6rem; border-radius: 99px; background: rgb(155 123 255 / .13); color: #cbbcff; }
+.links { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+/* The featured card lays out side by side when it has room. */
+@container (min-width: 760px) {
+  article { flex-direction: row; }
+  .sketch { flex: 1; border-bottom: 0; border-right: 1px solid var(--line); }
+  .body { flex: 1; padding: 2.25rem; }
+  h3 { font-size: 1.75rem; }
+}

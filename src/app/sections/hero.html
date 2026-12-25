@@ -1,0 +1,31 @@
+<section id="home" aria-labelledby="hero-title">
+  <div class="backdrop" aria-hidden="true"><div class="grid"></div><div class="glow a"></div><div class="glow b"></div></div>
+
+  <div class="wrap layout">
+    <div class="intro">
+      <p class="identity"><strong>{{ p.role }}</strong> specializing in {{ p.stack }}</p>
+      <h1 id="hero-title">Building Powerful Backend Systems &amp; Scalable Web Applications.</h1>
+      <p class="lead">I'm {{ p.name }}, a Backend Developer specializing in Node.js, passionate about building efficient APIs, scalable architectures, and reliable web applications.</p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="#projects">View My Work <app-icon name="arrow" /></a>
+        <a class="btn btn-ghost" href="#contact">Contact Me</a>
+        @if (p.cvUrl) {
+          <a class="btn btn-text" [href]="p.cvUrl" download><app-icon name="download" /> Download CV</a>
+        } @else {
+          <app-link label="Download CV" icon="download" look="btn btn-text" />
+        }
+      </div>
+
+      <div class="meta">
+        <app-link [url]="p.github" label="GitHub" icon="github" look="icon-btn" [iconOnly]="true" />
+        <app-link [url]="p.linkedin" label="LinkedIn" icon="linkedin" look="icon-btn" [iconOnly]="true" />
+        @if (p.availability.show) {
+          <p class="status"><span class="dot" aria-hidden="true"></span>{{ p.availability.label }}</p>
+        }
+      </div>
+    </div>
+
+    <app-request-flow />
+  </div>
+</section>
