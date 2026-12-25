@@ -10,24 +10,24 @@ Needs Node.js 22.22.3+, 24.15+ or 26+.
     npm start          # http://localhost:4200
     npm run build      # output: dist/portfolio/browser
 
-## Before you publish
+## Content
 
 Everything editable is in `src/app/portfolio.data.ts`.
 
-| Field | What to add |
+| Field | Notes |
 |---|---|
-| `email` | Your address. The contact form then opens the visitor's email app. |
-| `formEndpoint` | Optional. A form service URL (e.g. Formspree) so messages send from the page. |
-| `github`, `linkedin` | Profile URLs |
-| `cvUrl` | Copy your PDF into `public/`, then set the file name |
-| `PROJECTS[].github`, `.demo` | Repository and live demo URLs |
-| `availability` | Change the label, or set `show: false` |
+| `photo` | Portrait in the hero. The file is `public/mohamed-gaber.jpg`. |
+| `github`, `linkedin` | Profile URLs, used in the hero, contact and footer. |
+| `email` | Empty. While it is empty the contact section leaves the email row out. |
+| `cvUrl` | Empty. While it is empty the Download CV button is not rendered. |
+| `PROJECTS` | One entry per card: `github`, and `demo` only when there is a live URL. `demoLabel` names the button ("Live site", "Live API"). |
+| `availability` | Change the label, or set `show: false`. |
 
-Also check the wording of the About text (`src/app/sections/about.ts`), `PRINCIPLES`
-and the project descriptions, so they say what you would say.
+Every link on the page points at a real URL: an empty `github`, `demo` or `cvUrl` removes
+its button instead of leaving a placeholder behind.
 
 Page title, description and structured data are in `src/index.html`.
-Once you have a domain, add `<link rel="canonical">`, `og:url` and an `og:image` there.
+Once there is a domain, add `<link rel="canonical">`, `og:url` and an `og:image` there.
 
 ## Deploy
 

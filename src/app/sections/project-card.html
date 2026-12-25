@@ -16,8 +16,12 @@
       @for (tag of project().tags; track tag) { <li>{{ tag }}</li> }
     </ul>
     <div class="links">
-      <app-link [url]="project().github" label="GitHub" icon="github" look="btn btn-ghost btn-sm" />
-      <app-link [url]="project().demo" label="Live demo" icon="external" look="btn btn-ghost btn-sm" />
+      @if (project().github) {
+        <app-link [url]="project().github" label="GitHub" icon="github" look="btn btn-ghost btn-sm" />
+      }
+      @if (project().demo) {
+        <app-link [url]="project().demo" [label]="project().demoLabel ?? 'Live demo'" icon="external" look="btn btn-ghost btn-sm" />
+      }
     </div>
   </div>
-</article>
+        </article>

@@ -1,19 +1,23 @@
 .layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
 h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.08; margin-bottom: 1.25rem; }
 .lead { color: var(--muted); max-width: 48ch; }
-ul { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: .9rem; }
-li { display: flex; align-items: center; gap: .8rem; overflow-wrap: anywhere; }
-li app-icon { color: var(--blue); }
-.todo { color: var(--muted); border-bottom: 1px dashed #5a6488; }
+ul { list-style: none; padding: 0; margin: 0; }
+.details { margin: 2rem 0; display: grid; gap: .9rem; }
+.details li { display: flex; align-items: center; gap: .8rem; overflow-wrap: anywhere; }
+.details app-icon { color: var(--blue); }
 .social { display: flex; flex-wrap: wrap; gap: .75rem; }
-form { padding: clamp(1.25rem, 3vw, 2rem); display: grid; gap: 1.1rem; background: rgb(21 25 36 / .7); backdrop-filter: blur(12px); }
-label { display: block; font-size: .92rem; font-weight: 600; margin-bottom: .35rem; }
-input, textarea { width: 100%; padding: .8rem .9rem; color: var(--text); font: inherit; background: var(--bg); border: 1px solid #3a4260; border-radius: 10px; transition: border-color .2s; }
-textarea { resize: vertical; min-height: 120px; }
-input:focus, textarea:focus { border-color: var(--blue); }
-[aria-invalid='true'] { border-color: #ff8a8a; }
-.err { color: #ff9c9c; }
-.field .err { margin: .35rem 0 0; font-size: .85rem; }
-.result { margin: 0; font-size: .92rem; }
-.result:empty { margin-top: -1.1rem; }
+
+.reach { padding: clamp(1.5rem, 3vw, 2rem); background: rgb(21 25 36 / .7); }
+.reach h3 { margin: 0 0 1.25rem; font-size: 1.15rem; }
+.reach ul { display: grid; gap: .75rem; }
+.reach a {
+  display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: .15rem .85rem;
+  padding: .95rem 1.1rem; border: 1px solid var(--line); border-radius: 12px; text-decoration: none;
+  transition: border-color .2s, background-color .2s;
+}
+.reach a:hover { border-color: var(--blue); background-color: rgb(91 140 255 / .07); }
+.reach app-icon { grid-row: span 2; font-size: 1.3rem; color: var(--blue); }
+.reach .label { font-weight: 600; }
+.reach .handle { color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+
 @media (max-width: 800px) { .layout { grid-template-columns: minmax(0,1fr); } }
