@@ -15,7 +15,7 @@ export const PROFILE = {
 
   email: '', // e.g. 'name@example.com'
   github: 'https://github.com/mohamed-gaber1',
-  linkedin: 'https://www.linkedin.com/in/mohamed-gaber-19bb1b364',
+  linkedin: 'https://www.linkedin.com/in/mohamed-gaber-web',
   cvUrl: '', // put the PDF in /public and set e.g. 'Mohamed-Gaber-CV.pdf'
 
   availability: { show: true, label: 'Open to opportunities' },
