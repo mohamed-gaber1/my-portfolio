@@ -21,7 +21,12 @@ section { position: relative; overflow: hidden; min-height: 100svh; display: fle
 app-request-flow { animation: enter .8s .2s both; }
 @keyframes enter { from { opacity: 0; transform: translateY(16px); } }
 
-.identity { margin: 0 0 1.25rem; color: var(--muted); }
+.who { display: flex; align-items: center; gap: 1rem; margin: 0 0 1.25rem; }
+.portrait {
+  flex: none; width: 88px; height: 88px; border-radius: 20px; object-fit: cover;
+  border: 1px solid #39415c; box-shadow: 0 14px 34px -16px rgb(91 140 255 / .65);
+}
+.identity { margin: 0; color: var(--muted); }
 .identity strong { color: var(--text); font-weight: 600; }
 h1 { font-size: clamp(2.35rem, 5vw, 4.1rem); line-height: 1.04; letter-spacing: -.03em; margin: 0 0 1.5rem; }
 .lead { max-width: 56ch; color: var(--muted); font-size: 1.125rem; margin: 0 0 2rem; }
@@ -35,6 +40,8 @@ h1 { font-size: clamp(2.35rem, 5vw, 4.1rem); line-height: 1.04; letter-spacing: 
   section { padding-top: 112px; }
 }
 @media (max-width: 480px) {
+  .who { gap: .85rem; }
+  .portrait { width: 68px; height: 68px; border-radius: 16px; }
   .actions .btn { width: 100%; }
   .actions app-link { width: 100%; }
   .status { margin-left: 0; width: 100%; }
